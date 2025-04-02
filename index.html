@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Animation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Montserrat', sans-serif; /* Updated Font */
+        }
+
+        .container {
+            display: flex;
+            font-size: 8rem;
+            font-weight: 700; /* Bolder font weight */
+            color: #000000;
+            position: absolute;
+            white-space: nowrap;
+        }
+
+        /* Move text from right to center */
+        .move-text {
+            animation: moveToCenter 2s ease-in-out forwards;
+        }
+
+        @keyframes moveToCenter {
+            0% {
+                transform: translateX(100vw);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Hold text in place */
+        .hold-text {
+            animation: holdPosition 1.2s ease-in-out forwards;
+        }
+
+        @keyframes holdPosition {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Move text left and disappear */
+        .move-out {
+            animation: moveLeft 2s ease-in-out forwards;
+        }
+
+        @keyframes moveLeft {
+            0% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-100vw);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- This is the text that will be animated -->
+    <div class="container">
+        <div class="full-text">
+            CONNECT WITH
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const text = document.querySelector(".full-text");
+
+            // Step 1: Move text to center
+            text.classList.add("move-text");
+
+            // Step 2: Hold position after reaching center
+            setTimeout(() => {
+                text.classList.add("hold-text");
+
+                // Step 3: Move text out and redirect
+                setTimeout(() => {
+                    text.classList.add("move-out");
+
+                    // Step 4: Redirect after animation completes
+                    setTimeout(() => {
+                        window.location.href = "nextfile.html";
+                    }, 2000); // 2 seconds for move-out animation
+                }, 1200); // 1.2 seconds hold time
+            }, 2000); // 2 seconds for move-to-center animation
+        });
+    </script>
+
+</body>
+</html>

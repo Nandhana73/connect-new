@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Connect App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            color: #000000;
+            font-size: 16px;
+            padding: 10px;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 26px;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 2px solid #000000;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #ffffff;
+            color: #000000;
+            transition: border 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #cccccc;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #000000;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #333333;
+            transform: translateY(-3px);
+        }
+
+        .link {
+            margin-top: 15px;
+            color: #000000;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 100%;
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            input, .btn {
+                font-size: 14px;
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            h2 {
+                font-size: 18px;
+            }
+
+            input, .btn {
+                font-size: 12px;
+                padding: 10px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Sign In</h2>
+        <form action="login.php" method="POST">
+            <input type="text" name="username" placeholder="Username or Phone Number" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit" class="btn">Sign In</button>
+        </form>
+
+        <a href="signup.html" class="link">Don't have an account? Sign Up</a>
+    </div>
+
+</body>
+</html>

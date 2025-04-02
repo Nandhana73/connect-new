@@ -1,0 +1,112 @@
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #ffffff; /* White background */
+    color: #000000; /* Black text */
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #ffffff; /* White card background */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15); /* Subtle shadow */
+    border: 1px solid #ddd; /* Light gray border */
+}
+
+/* Headings */
+h1, h2 {
+    text-align: center;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+/* Group Card */
+.group-card {
+    background: #f9f9f9; /* Slightly off-white */
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.group-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Group Title */
+.group-card h3 {
+    font-size: 1.6rem;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+/* Group Description */
+.group-card p {
+    font-size: 1.1rem;
+    color: #444; /* Dark gray text */
+    margin-bottom: 10px;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 5px;
+    background-color: #000; /* Black button */
+    color: #fff; /* White text */
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.3s ease, color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #333;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .group-card {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .group-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .group-card p {
+        font-size: 1rem;
+    }
+
+    .btn {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+}
