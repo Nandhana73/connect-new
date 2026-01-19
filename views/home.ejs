@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Groups</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, <%= username %>!</h1>
+        <a href="/logout">Logout</a>
+        <h2>Start your journey</h2>
+        <h2>Explore the groups and create the connection</h2>
+        <div id="groups-container">
+            <% groups.forEach(group => { %>
+                <div class="group-card">
+                    <h3><%= group.name %></h3>
+                    <p><%= group.description %></p>
+                    <p><strong>Members:</strong> <%= group.member_count %></p>
+                    <% if (group.is_member) { %>
+                        <a class="btn" href="/group?id=<%= group.id %>">View Group</a>
+                    <% } else { %>
+                        <form action="/join_group" method="POST">
+                            <input type="hidden" name="group_id" value="<%= group.id %>">
+                            <button type="submit" class="btn">Join Group</button>
+                        </form>
+                    <% } %>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</body>
+</html>

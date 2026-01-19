@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= group.name %></title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fff; /* White background for a clean look */
+            color: #333; /* Dark gray text for easy readability */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 1200px;
+            padding: 40px;
+            margin-top: 30px;
+            background: #fafafa; /* Soft light gray background */
+            border-radius: 15px;
+            box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* Heading Styles */
+        h1 {
+            color: #111;
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #222;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.2em;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            margin-bottom: 30px;
+        }
+
+        /* Member Card Styling */
+        .member-card {
+            background: #fff; /* White background for each card */
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin: 15px 0;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-card h4 {
+            color: #222;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .member-card p {
+            color: #777;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+
+        .member-card a {
+            color: #007bff; /* Blue links */
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .member-card a:hover {
+            color: #0056b3; /* Darker blue on hover */
+            text-decoration: underline;
+        }
+
+        /* Grid Layout for Members */
+        #members-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        /* Responsive Design for smaller screens */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 30px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            p {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Group Name -->
+        <h1><%= group.name %></h1>
+
+        <!-- Group Description -->
+        <p><%= group.description %></p>
+
+        <!-- Group Members Section -->
+        <h2>Group Members</h2>
+        <div id="members-container">
+            <% members.forEach(member => { %>
+                <div class="member-card">
+                    <h4><%= member.username %></h4>
+                    <p>WhatsApp: <a href="https://wa.me/<%= member.whatsapp_num %>" target="_blank"><%= member.whatsapp_num %></a></p>
+                    <p>Instagram: <a href="<%= member.instagram_link %>" target="_blank">Instagram</a></p>
+                    <p>LinkedIn: <a href="<%= member.linkedin_link %>" target="_blank">LinkedIn</a></p>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</body>
+</html>
